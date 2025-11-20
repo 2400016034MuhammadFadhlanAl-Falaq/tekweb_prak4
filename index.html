@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Useless Facts</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef3ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      width: 420px;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 32px;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+    #factText {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+    button {
+      background: linear-gradient(135deg, #4a8cff, #0059ff);
+      color: white;
+      padding: 15px 25px;
+      border: none;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Random Useless Facts</h1>
+    <p id="factText">Click the button to get a random fact!</p>
+    <button onclick="generateFact()">Get Another Random Fact</button>
+  </div>
+
+  <script>
+    const facts = [
+      "There’s a species of fungus that turns ants into zombies.",
+      "Bananas are berries, but strawberries aren't.",
+      "Honey never spoils — archaeologists found 3000-year-old honey still edible.",
+      "Octopuses have three hearts.",
+      "A group of flamingos is called a 'flamboyance'."
+    ];
+
+    function generateFact() {
+      const randomIndex = Math.floor(Math.random() * facts.length);
+      document.getElementById('factText').textContent = facts[randomIndex];
+    }
+  </script>
+</body>
+</html>
